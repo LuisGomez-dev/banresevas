@@ -29,7 +29,7 @@ banreservas-exchange/
 
 ### 1. Compilar ambos proyectos
 
-Desde la raíz del repositorio (`banreservas-exchange/`), empaqueta los dos microservicios para generar los artefactos JVM que utilizan los `Dockerfile.jvm`:
+Desde la raíz del repositorio, empaqueta los dos microservicios para generar los artefactos JVM que utilizan los `Dockerfile.jvm`:
 
 ```bash
 (cd mock-exchange-apis && ./mvnw package -DskipTests)

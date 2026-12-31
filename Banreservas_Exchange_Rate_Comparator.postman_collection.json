@@ -1,0 +1,373 @@
+{
+  "info": {
+    "name": "Banreservas - Exchange Rate Comparator",
+    "description": "Colección de pruebas para el comparador de tasas de cambio en Quarkus (API1 JSON, API2 XML, API3 JSON anidado, Best Offer y validación de roles RBAC).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Comparator (Auth & RBAC)",
+      "item": [
+        {
+          "name": "Best Offer - Authorized (user_compare)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user_compare",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "passCompare",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/best-offer",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "best-offer"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API1 via Comparator - Authorized (user_api1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user_api1",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "pass1",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/api1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "api1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API2 via Comparator - Authorized (user_api2)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user_api2",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "pass2",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/api2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "api2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API3 via Comparator - Authorized (user_api3)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user_api3",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "pass3",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/api3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "api3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "API2 via Comparator - Forbidden 403 (user_api1)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user_api1",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "pass1",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/api2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "api2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Best Offer - Admin (admin)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "admin123",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceCurrency\": \"USD\",\n  \"targetCurrency\": \"DOP\",\n  \"amount\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/exchange/best-offer",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "exchange",
+                "best-offer"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Mock External APIs (Direct)",
+      "item": [
+        {
+          "name": "Mock API1 (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"USD\",\n  \"to\": \"DOP\",\n  \"value\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/mock/api1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "mock",
+                "api1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mock API2 (XML)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<XML><From>USD</From><To>DOP</To><Amount>100</Amount></XML>"
+            },
+            "url": {
+              "raw": "http://localhost:8081/mock/api2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "mock",
+                "api2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mock API3 (Nested JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exchange\": {\n    \"sourceCurrency\": \"USD\",\n    \"targetCurrency\": \"DOP\",\n    \"quantity\": 100\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/mock/api3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "mock",
+                "api3"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

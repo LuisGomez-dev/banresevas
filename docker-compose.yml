@@ -1,0 +1,30 @@
+services:
+  mock-apis:
+    build:
+      context: ./mock-exchange-apis
+      dockerfile: src/main/docker/Dockerfile.jvm
+    container_name: mock-exchange-apis
+    ports:
+      - "8081:8080"
+    networks:
+      - banreservas-net
+
+  comparator:
+    build:
+      context: ./exchange-rate-comparator
+      dockerfile: src/main/docker/Dockerfile.jvm
+    container_name: exchange-rate-comparator
+    ports:
+      - "8080:8080"
+    environment:
+      - QUARKUS_REST_CLIENT_API1_URL=http://mock-apis:8080/mock/api1
+      - QUARKUS_REST_CLIENT_API2_URL=http://mock-apis:8080/mock/api2
+      - QUARKUS_REST_CLIENT_API3_URL=http://mock-apis:8080/mock/api3
+    depends_on:
+      - mock-apis
+    networks:
+      - banreservas-net
+
+networks:
+  banreservas-net:
+    driver: bridge
